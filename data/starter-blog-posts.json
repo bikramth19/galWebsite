@@ -1,0 +1,38 @@
+[
+  {
+    "category": "Design",
+    "title": "Design systems that grow with your product",
+    "excerpt": "A practical look at building a consistent, accessible interface from reusable components.",
+    "content": "<p>A thoughtful design system brings typography, color, spacing, interaction patterns and UI components together. Start with the most-used workflows, document accessible states and maintain shared component guidelines with engineering.</p>"
+  },
+  {
+    "category": "Engineering",
+    "title": "Building mobile products for a connected web",
+    "excerpt": "How shared product thinking supports consistent experiences across mobile and web.",
+    "content": "<p>Plan identity, navigation, data synchronization, privacy preferences and responsive journeys together. Native mobile experiences and web support should share a product model while adapting to each device.</p>"
+  },
+  {
+    "category": "Education",
+    "title": "A better digital foundation for learning",
+    "excerpt": "Designing school, college and learning management systems around everyday workflows.",
+    "content": "<p>Start by understanding the needs of students, faculty and administrators. Align course, attendance, assessment and reporting workflows, then prioritize data quality, permissions and accessibility.</p>"
+  },
+  {
+    "category": "Security",
+    "title": "Making security part of the product lifecycle",
+    "excerpt": "Why early security decisions matter for sustainable software delivery.",
+    "content": "<p>Threat modeling, secure defaults, access control and ongoing testing are important design considerations. Build security reviews into delivery milestones and avoid treating security as a final checklist.</p>"
+  },
+  {
+    "category": "Strategy",
+    "title": "From a concept to a technology roadmap",
+    "excerpt": "How to translate business outcomes into a sequenced development plan.",
+    "content": "<p>Define the outcome, identify dependencies and constrain the initial scope. Use milestones with acceptance criteria, validate risk early and build a roadmap that can evolve with feedback.</p>"
+  },
+  {
+    "category": "Gaming",
+    "title": "Design considerations for social gaming platforms",
+    "excerpt": "Planning transparent, responsible player experiences and licensing integrations.",
+    "content": "<p>Plan clear eligibility, privacy safeguards, responsible play controls and transparent terms. Provider and license integrations require separate technical and legal validation before launch.</p>"
+  }
+]

@@ -1,6 +1,7 @@
 {
   "name": "gal-uri-studio-website",
   "private": true,
+  "license": "GPL-2.0-or-later",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -9,13 +10,18 @@
     "dev": "npm run build && node --env-file=.env scripts/dev-server.js",
     "build": "node scripts/copy-site.js && vite build --config admin/vite.config.js",
     "test": "node --test",
-    "seed:admin": "node --env-file=.env scripts/seed-admin.js"
+    "seed:admin": "node --env-file=.env scripts/seed-admin.js",
+    "seed:blogs": "node --env-file=.env scripts/seed-blog-posts.js"
   },
   "dependencies": {
+    "@ckeditor/ckeditor5-react": "^12.0.0",
     "@neondatabase/serverless": "^1.0.2",
+    "@vercel/blob": "^3.0.1",
+    "ckeditor5": "^49.3.2",
     "jose": "^6.1.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "sanitize-html": "^2.19.0"
   },
   "devDependencies": {
     "vite": "^7.0.0"

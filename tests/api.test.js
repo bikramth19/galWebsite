@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import adminEnquiries from '../api/admin/enquiries.js';
+import adminBlogs from '../api/admin/blogs.js';
+import uploadBlogImage from '../api/admin/blog-images.js';
 import submitEnquiry from '../api/enquiries.js';
 import {createSession, isAdminSession} from '../lib/server/auth.js';
 
@@ -54,6 +56,22 @@ test('requires a valid admin session before listing enquiries', async t => {
 
   assert.equal(res.statusCode, 401);
   assert.match(res.body.error, /sign in/i);
+});
+
+test('requires an admin session to manage blog posts and upload images', async t => {
+  setAdminEnvironment(t);
+  const request = {
+    method: 'POST',
+    headers: {cookie: '', host: 'localhost', origin: 'http://localhost'},
+    body: {}
+  };
+  const blogResponse = mockResponse();
+  await adminBlogs(request, blogResponse);
+  assert.equal(blogResponse.statusCode, 401);
+
+  const imageResponse = mockResponse();
+  await uploadBlogImage(request, imageResponse);
+  assert.equal(imageResponse.statusCode, 401);
 });
 
 test('accepts a signed admin session and rejects a tampered token', async t => {

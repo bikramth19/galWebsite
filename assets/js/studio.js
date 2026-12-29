@@ -91,52 +91,39 @@ if (form) {
 }
 
 // Blog filters and article previews
-const posts = [
-  {
-    "cat": "Design",
-    "title": "Design systems that grow with your product",
-    "desc": "A practical look at building a consistent, accessible interface from reusable components.",
-    "symbol": "◫",
-    "body": "A thoughtful design system brings typography, color, spacing, interaction patterns and UI components together. Start with the most-used workflows, document accessible states and maintain shared component guidelines with engineering."
-  },
-  {
-    "cat": "Engineering",
-    "title": "Building mobile products for a connected web",
-    "desc": "How shared product thinking supports consistent experiences across mobile and web.",
-    "symbol": "▯",
-    "body": "Plan identity, navigation, data synchronization, privacy preferences and responsive journeys together. Native mobile experiences and web support should share a product model while adapting to each device."
-  },
-  {
-    "cat": "Education",
-    "title": "A better digital foundation for learning",
-    "desc": "Designing school, college and learning management systems around everyday workflows.",
-    "symbol": "▤",
-    "body": "Start by understanding the needs of students, faculty and administrators. Align course, attendance, assessment and reporting workflows, then prioritize data quality, permissions and accessibility."
-  },
-  {
-    "cat": "Security",
-    "title": "Making security part of the product lifecycle",
-    "desc": "Why early security decisions matter for sustainable software delivery.",
-    "symbol": "◈",
-    "body": "Threat modeling, secure defaults, access control and ongoing testing are important design considerations. Build security reviews into delivery milestones and avoid treating security as a final checklist."
-  },
-  {
-    "cat": "Strategy",
-    "title": "From a concept to a technology roadmap",
-    "desc": "How to translate business outcomes into a sequenced development plan.",
-    "symbol": "✳",
-    "body": "Define the outcome, identify dependencies and constrain the initial scope. Use milestones with acceptance criteria, validate risk early and build a roadmap that can evolve with feedback."
-  },
-  {
-    "cat": "Gaming",
-    "title": "Design considerations for social gaming platforms",
-    "desc": "Planning transparent, responsible player experiences and licensing integrations.",
-    "symbol": "◇",
-    "body": "Plan clear eligibility, privacy safeguards, responsible play controls and transparent terms. Provider and license integrations require separate technical and legal validation before launch."
-  }
-];
+let posts = [];
 const tile=i=>'<span aria-hidden="true" class="tile" style="--x:'+i%3*50+'%;--y:'+Math.floor(i/3)*50+'%"></span>';
 const ids=[0,1,2,4,5,3];
-function articles(cat){return posts.map((p,i)=>cat==='All'||p.cat===cat?'<article class="article"><div class="article-image">'+tile(ids[i])+'</div><div class="article-body"><span class="meta">'+p.cat+'</span><h3>'+p.title+'</h3><p>'+p.desc+'</p><button class="textlink" onclick="openPost('+i+')">Read preview</button></div></article>':'').join('')}
-function filterPosts(b,cat){document.querySelectorAll('.filter').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});$('posts').innerHTML=articles(cat)}
-function openPost(i){let p=posts[i];$('reader').innerHTML='<button class="modal-close" onclick="this.parentNode.close()">Close</button>'+tile(ids[i])+'<p class="meta">'+p.cat+' • Editorial draft</p><h2>'+p.title+'</h2><p>'+p.body+'</p>';$('reader').showModal()}
+const escapeHtml=value=>String(value).replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+const blogImage=(post,index)=>post.cover_image_url
+  ?'<img src="'+escapeHtml(post.cover_image_url)+'" alt="" loading="lazy">'
+  :tile(ids[index%ids.length]);
+function articles(cat){return posts.map((p,i)=>cat==='All'||p.cat===cat?'<article class="article"><div class="article-image">'+blogImage(p,i)+'</div><div class="article-body"><span class="meta">'+escapeHtml(p.cat)+'</span><h3>'+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.desc)+'</p><button class="textlink" onclick="openPost('+i+')">Read article</button></div></article>':'').join('')}
+let currentBlogCategory='All';
+function filterPosts(button,cat){currentBlogCategory=cat;document.querySelectorAll('.filter').forEach(x=>{x.classList.toggle('active',x===button);x.setAttribute('aria-pressed',String(x===button))});$('posts').innerHTML=articles(cat)}
+function openPost(i){const p=posts[i];const content=p.content||'<p>'+escapeHtml(p.body)+'</p>';$('reader').innerHTML='<button class="modal-close" onclick="this.parentNode.close()">Close</button>'+blogImage(p,i)+'<p class="meta">'+escapeHtml(p.cat)+'</p><h2>'+escapeHtml(p.title)+'</h2>'+content;$('reader').showModal()}
+async function loadPublishedPosts(){
+  if(!$('posts'))return;
+  const feedback=$('blogFeedback');
+  try{
+    const response=await fetch('/api/blog');
+    if(!response.ok)throw new Error('Blog posts could not be loaded.');
+    const result=await response.json();
+    posts=result.posts.map(post=>({cat:post.category,title:post.title,desc:post.excerpt,content:post.content,cover_image_url:post.cover_image_url}));
+    const filters=document.querySelector('.filters');
+    for(const category of new Set(result.posts.map(post=>post.category))){
+      if(Array.from(filters.querySelectorAll('.filter')).some(button=>button.textContent===category))continue;
+      const button=document.createElement('button');
+      button.className='filter';
+      button.type='button';
+      button.setAttribute('aria-pressed','false');
+      button.textContent=category;
+      button.onclick=()=>filterPosts(button,category);
+      filters.append(button);
+    }
+    $('posts').innerHTML=articles(currentBlogCategory);
+  }catch{
+    feedback.textContent='New articles are temporarily unavailable. Please try again later.';
+  }
+}
+loadPublishedPosts();

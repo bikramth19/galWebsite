@@ -1,16 +1,22 @@
 import {createServer} from 'node:http';
 import {readFile, stat} from 'node:fs/promises';
 import {extname, resolve, sep} from 'node:path';
+import publicBlog from '../api/blog.js';
 import submitEnquiry from '../api/enquiries.js';
 import adminEnquiries from '../api/admin/enquiries.js';
+import adminBlogs from '../api/admin/blogs.js';
+import uploadBlogImage from '../api/admin/blog-images.js';
 import login from '../api/auth/login.js';
 import logout from '../api/auth/logout.js';
 import session from '../api/auth/session.js';
 
 const buildRoot = resolve('dist');
-const maxBodySize = 64 * 1024;
+const maxBodySize = 5 * 1024 * 1024;
 const handlers = new Map([
   ['/api/enquiries', submitEnquiry],
+  ['/api/blog', publicBlog],
+  ['/api/admin/blogs', adminBlogs],
+  ['/api/admin/blog-images', uploadBlogImage],
   ['/api/admin/enquiries', adminEnquiries],
   ['/api/auth/login', login],
   ['/api/auth/logout', logout],
