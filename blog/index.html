@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog | Gal &amp; Uri Studio</title>
+  <link rel="icon" href="../assets/images/logo.webp">
+  <link rel="stylesheet" href="../assets/css/studio.css">
+  <script src="../assets/js/studio.js" defer></script>
+</head>
+<body>
+
+<header class="nav">
+<div class="container nav-inner"><a class="brand" href="../"><img src="../assets/images/logo.webp" alt=""><span>Gal &amp; Uri<small>Studio</small></span></a>
+<nav class="links" id="navLinks" aria-label="Main navigation"><a href="../">Home</a><a href="../about/">About us</a><a href="../services/">Services</a><a class="active" aria-current="page" href="../blog/">Blog</a><a href="../contact/">Contact</a></nav><a class="btn cta-nav" href="../contact/">Start a project</a><button class="menu" id="menu" aria-controls="navLinks" aria-expanded="false" aria-label="Menu">☰</button></div>
+<div class="progress" id="progress"></div>
+</header>
+<main id="app">
+<section class="page-hero">
+<div class="container pagehead">
+<div class="heading">
+<div class="eyebrow">Blog</div>
+<h1>Studio <span class="accent">notes.</span></h1>
+<p>Short reads on product design, engineering and the decisions behind the software.</p></div>
+<div class="sculpt">
+<div class="float"><span aria-hidden="true" class="tile" style="--x:50%;--y:100%"></span></div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<div class="filters"><button class="filter active" aria-pressed="true" onclick="filterPosts(this,this.textContent)">All</button><button class="filter " aria-pressed="false" onclick="filterPosts(this,this.textContent)">Design</button><button class="filter " aria-pressed="false" onclick="filterPosts(this,this.textContent)">Engineering</button><button class="filter " aria-pressed="false" onclick="filterPosts(this,this.textContent)">Education</button><button class="filter " aria-pressed="false" onclick="filterPosts(this,this.textContent)">Security</button><button class="filter " aria-pressed="false" onclick="filterPosts(this,this.textContent)">Strategy</button><button class="filter " aria-pressed="false" onclick="filterPosts(this,this.textContent)">Gaming</button></div>
+<div id="posts" class="blog-grid">
+<article class="article">
+<div class="article-image"><span aria-hidden="true" class="tile" style="--x:0%;--y:0%"></span></div>
+<div class="article-body"><span class="meta">Design</span>
+<h3>Design systems that grow with your product</h3>
+<p>A practical look at building a consistent, accessible interface from reusable components.</p><button class="textlink" onclick="openPost(0)">Read preview</button></div>
+</article>
+<article class="article">
+<div class="article-image"><span aria-hidden="true" class="tile" style="--x:50%;--y:0%"></span></div>
+<div class="article-body"><span class="meta">Engineering</span>
+<h3>Building mobile products for a connected web</h3>
+<p>How shared product thinking supports consistent experiences across mobile and web.</p><button class="textlink" onclick="openPost(1)">Read preview</button></div>
+</article>
+<article class="article">
+<div class="article-image"><span aria-hidden="true" class="tile" style="--x:100%;--y:0%"></span></div>
+<div class="article-body"><span class="meta">Education</span>
+<h3>A better digital foundation for learning</h3>
+<p>Designing school, college and learning management systems around everyday workflows.</p><button class="textlink" onclick="openPost(2)">Read preview</button></div>
+</article>
+<article class="article">
+<div class="article-image"><span aria-hidden="true" class="tile" style="--x:50%;--y:50%"></span></div>
+<div class="article-body"><span class="meta">Security</span>
+<h3>Making security part of the product lifecycle</h3>
+<p>Why early security decisions matter for sustainable software delivery.</p><button class="textlink" onclick="openPost(3)">Read preview</button></div>
+</article>
+<article class="article">
+<div class="article-image"><span aria-hidden="true" class="tile" style="--x:100%;--y:50%"></span></div>
+<div class="article-body"><span class="meta">Strategy</span>
+<h3>From a concept to a technology roadmap</h3>
+<p>How to translate business outcomes into a sequenced development plan.</p><button class="textlink" onclick="openPost(4)">Read preview</button></div>
+</article>
+<article class="article">
+<div class="article-image"><span aria-hidden="true" class="tile" style="--x:0%;--y:50%"></span></div>
+<div class="article-body"><span class="meta">Gaming</span>
+<h3>Design considerations for social gaming platforms</h3>
+<p>Planning transparent, responsible player experiences and licensing integrations.</p><button class="textlink" onclick="openPost(5)">Read preview</button></div>
+</article></div>
+</div>
+</section>
+<section class="cta">
+<div class="container cta-inner">
+<h2>What would you like to build?</h2><a href="../contact/" class="btn">Start a project</a></div>
+</section>
+<footer class="footer">
+<div class="container">
+<div class="footer-content">
+<div><a class="brand" href="../"><img src="../assets/images/logo.webp" alt=""><span>Gal &amp; Uri<small>Studio</small></span></a>
+<p>Digital product design and software engineering.</p></div>
+<div>
+<h4>Studio</h4><a href="../about/">About us</a><a href="../services/">Services</a><a href="../blog/">Blog</a><a href="../contact/">Contact</a></div>
+<div>
+<h4>Policies</h4><a href="../privacy-policy/">Privacy Policy</a><a href="../terms-and-conditions/">Terms &amp; Conditions</a><a href="../refund-policy/">Refund Policy</a></div>
+<div>
+<h4>Contact</h4>
+<address class="address">1005 Bismuth Dr<br>PO Box 876<br>Hanna, WY 82327<br>United States<a href="tel:+12894260548">+1 (289) 426-0548</a><a href="mailto:contact@galuristudio.com">contact@galuristudio.com</a></address></div>
+</div>
+<div class="footer-bottom"><span>© 2026 Gal &amp; Uri Studio</span><button id="pause" onclick="pauseMotion()">Pause motion</button></div>
+</div>
+</footer></main>
+<dialog id="reader" class="modal-content"></dialog>
+</body>
+</html>
