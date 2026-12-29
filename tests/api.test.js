@@ -60,17 +60,21 @@ test('requires a valid admin session before listing enquiries', async t => {
 
 test('requires an admin session to manage blog posts and upload images', async t => {
   setAdminEnvironment(t);
-  const request = {
-    method: 'POST',
+  const blogRequest = {
     headers: {cookie: '', host: 'localhost', origin: 'http://localhost'},
     body: {}
   };
+
+  const listResponse = mockResponse();
+  await adminBlogs({...blogRequest, method: 'GET'}, listResponse);
+  assert.equal(listResponse.statusCode, 401);
+
   const blogResponse = mockResponse();
-  await adminBlogs(request, blogResponse);
+  await adminBlogs({...blogRequest, method: 'POST'}, blogResponse);
   assert.equal(blogResponse.statusCode, 401);
 
   const imageResponse = mockResponse();
-  await uploadBlogImage(request, imageResponse);
+  await uploadBlogImage({...blogRequest, method: 'POST'}, imageResponse);
   assert.equal(imageResponse.statusCode, 401);
 });
 

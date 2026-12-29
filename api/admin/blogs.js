@@ -1,6 +1,5 @@
 import {neon} from '@neondatabase/serverless';
 import {adminSettings, requireAdmin} from '../../lib/server/auth.js';
-import {validateBlogPost} from '../../lib/server/blog.js';
 import {checkSameOrigin, methodNotAllowed, readJsonBody, serverError} from '../../lib/server/http.js';
 
 function slugConflict(res) {
@@ -29,6 +28,7 @@ export default async function handler(req, res) {
     }
 
     const body = readJsonBody(req);
+    const {validateBlogPost} = await import('../../lib/server/blog.js');
     let post;
     try {
       post = validateBlogPost(body);
