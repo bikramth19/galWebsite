@@ -41,18 +41,39 @@ if (wolf) document.addEventListener('pointermove', event => {
   wolf.style.setProperty('--ry', (0.5 - event.clientY / innerHeight) * 12 + 'deg');
 });
 
-// Contact form prepares a draft in the visitor's email client.
+// Contact form submits project enquiries to the studio API.
 const form = $('brief');
 if (form) {
   const options = ['design', 'mobile', 'web', 'igaming', 'security', 'strategy'];
   const selected = options.indexOf(new URLSearchParams(location.search).get('service'));
   if (selected >= 0) $('serviceSelect').selectedIndex = selected + 1;
   const brief = () => Array.from(new FormData(form), ([k,v]) => k + ' — ' + v).join('\n');
-  form.onsubmit = event => {
+  form.onsubmit = async event => {
     event.preventDefault();
-    $('feedback').textContent = 'If your email app did not open, copy the brief and email contact@galuristudio.com.';
-    location.href = 'mailto:contact@galuristudio.com?subject=' +
-      encodeURIComponent('Project enquiry • ' + $('serviceSelect').value) + '&body=' + encodeURIComponent(brief());
+    const submit = $('compose');
+    const feedback = $('feedback');
+    submit.disabled = true;
+    submit.textContent = 'Submitting…';
+    feedback.textContent = '';
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Your enquiry could not be submitted.');
+      form.reset();
+      feedback.textContent = 'Thank you. Your enquiry has been sent to our studio.';
+      $('manual').hidden = true;
+    } catch (error) {
+      feedback.textContent = error instanceof TypeError
+        ? 'We could not reach the server. Please try again or email contact@galuristudio.com.'
+        : error.message;
+    } finally {
+      submit.disabled = false;
+      submit.textContent = 'Send enquiry';
+    }
   };
   $('compose').disabled = false;
   $('copy').onclick = async () => {

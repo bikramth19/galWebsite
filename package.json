@@ -1,0 +1,23 @@
+{
+  "name": "gal-uri-studio-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run build && node --env-file=.env scripts/dev-server.js",
+    "build": "node scripts/copy-site.js && vite build --config admin/vite.config.js",
+    "test": "node --test",
+    "seed:admin": "node --env-file=.env scripts/seed-admin.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "jose": "^6.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Gal &amp; Uri Studio</title>
+  <link rel="icon" href="../assets/images/logo.webp">
+  <link rel="stylesheet" href="../assets/css/studio.css">
+  <script src="../assets/js/studio.js" defer></script>
+</head>
+
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner"><a class="brand" href="../"><img src="../assets/images/logo.webp" alt=""><span>Gal
+          &amp; Uri<small>Studio</small></span></a>
+      <nav class="links" id="navLinks" aria-label="Main navigation"><a href="../">Home</a><a href="../about/">About
+          us</a><a href="../services/">Services</a><a href="../blog/">Blog</a><a class="active" aria-current="page"
+          href="../contact/">Contact</a></nav><a class="btn cta-nav" href="../contact/">Start a project</a><button
+        class="menu" id="menu" aria-controls="navLinks" aria-expanded="false" aria-label="Menu">☰</button>
+    </div>
+    <div class="progress" id="progress"></div>
+  </header>
+  <main id="app">
+    <section class="page-hero">
+      <div class="container pagehead">
+        <div class="heading">
+          <div class="eyebrow">Contact</div>
+          <h1>Let’s <span class="accent">talk.</span></h1>
+          <p>Tell us who your product is for and what you want it to do.</p>
+        </div>
+        <div class="sculpt">
+          <div class="float"><span aria-hidden="true" class="tile" style="--x:0%;--y:100%"></span></div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="panel">
+            <h2>Get in touch</h2>
+            <address class="address">235 PAVONIA AVE<br>JERSEY CITY, NJ 07302<br>United States<a
+                href="tel:+12894260548">+1 (289) 426-0548</a><a
+                href="mailto:contact@galuristudio.com">contact@galuristudio.com</a></address>
+          </div>
+          <form method="post" action="/api/enquiries" id="brief" class="form">
+            <h3>Project enquiry</h3>
+            <div class="form-grid">
+              <label class="field">Name<input name="name" required autocomplete="name" maxlength="80"></label>
+              <label class="field">Email<input name="email" type="email" required autocomplete="email"
+                  maxlength="120"></label>
+            </div>
+            <label class="field">Company (optional)<input name="company" maxlength="100"></label>
+            <label class="field">Service<select name="service" id="serviceSelect" required>
+                <option>General enquiry</option>
+                <option>UI/UX Design & Implementation</option>
+                <option>Mobile App Development</option>
+                <option>Web App Development</option>
+                <option>iGaming Solutions</option>
+                <option>Cybersecurity Solutions</option>
+                <option>IT Strategy Consulting</option>
+              </select></label>
+            <label class="field">Budget (optional)<input name="budget" placeholder="Estimated range and currency"
+                maxlength="60"></label>
+            <label class="field">Project details<textarea name="project" required maxlength="900"
+                placeholder="What would you like to build?"></textarea></label><span class="form-note">Review our <a
+                href="../privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>. Your enquiry will be sent
+              securely to our studio for follow-up.</span><noscript>Please email us directly using the contact link above.
+              </noscript><button id="compose" disabled class="btn">Send enquiry</button><button
+              type="button" class="textlink" style="background:none" id="copy">Copy brief</button><span
+              class="form-note" id="feedback" role="status"></span><textarea id="manual" hidden readonly
+              aria-label="Brief to copy"></textarea>
+          </form>
+        </div>
+      </div>
+    </section>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div><a class="brand" href="../"><img src="../assets/images/logo.webp" alt=""><span>Gal &amp;
+                Uri<small>Studio</small></span></a>
+            <p>Digital product design and software engineering.</p>
+          </div>
+          <div>
+            <h4>Studio</h4><a href="../about/">About us</a><a href="../services/">Services</a><a
+              href="../blog/">Blog</a><a href="../contact/">Contact</a>
+          </div>
+          <div>
+            <h4>Policies</h4><a href="../privacy-policy/">Privacy Policy</a><a href="../terms-and-conditions/">Terms
+              &amp; Conditions</a><a href="../refund-policy/">Refund Policy</a>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <address class="address">235 PAVONIA AVE<br>JERSEY CITY, NJ 07302<br>United States<a
+                href="tel:+12894260548">+1 (289) 426-0548</a><a
+                href="mailto:contact@galuristudio.com">contact@galuristudio.com</a></address>
+            <a href="../admin/">Studio login</a>
+          </div>
+        </div>
+        <div class="footer-bottom"><span>© 2026 Gal &amp; Uri Studio</span><button id="pause"
+            onclick="pauseMotion()">Pause motion</button></div>
+      </div>
+    </footer>
+  </main>
+  <dialog id="reader" class="modal-content"></dialog>
+</body>
+
+</html>
